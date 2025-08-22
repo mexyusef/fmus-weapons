@@ -1,0 +1,46 @@
+[package]
+name = "fmus-weapons"
+version = "1.0.0"
+edition = "2021"
+authors = ["Yusef Ulum"]
+description = "A Rust library for modeling and simulating military weapons"
+repository = "https://github.com/mexyusef/fmus-weapons"
+license = "MIT"
+keywords = ["military", "weapons", "simulation", "modeling"]
+categories = ["simulation", "science"]
+readme = "README.md"
+
+[dependencies]
+# Core utilities
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+serde = { version = "1.0", features = ["derive"], optional = true }
+derive_builder = "0.12"
+
+# Math and physics
+nalgebra = "0.32" # Linear algebra
+uom = "0.35"      # Units of measurement
+rand = "0.8"      # Random number generation
+
+# Time handling
+chrono = { version = "0.4", optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+approx = "0.5"
+
+[features]
+default = []
+serialization = ["serde", "nalgebra/serde-serialize", "uom/serde"]
+simulation = ["chrono"]
+full = ["serialization", "simulation"]
+
+# Benchmarks will be added later
+# [[bench]]
+# name = "ballistics"
+# harness = false
+
+[[example]]
+name = "rifle_example"
+path = "examples/rifle_example.rs"
